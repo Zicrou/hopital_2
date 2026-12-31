@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\TypeEtablissement;
+use Illuminate\Http\Request;
 
 class TypeEtablissementController extends Controller
 {
@@ -13,8 +13,9 @@ class TypeEtablissementController extends Controller
     public function index()
     {
         $type_etablissements = TypeEtablissement::all();
+
         return view('type_etablissements.index', [
-            'type_etablissements' => $type_etablissements
+            'type_etablissements' => $type_etablissements,
         ]);
     }
 
@@ -24,7 +25,7 @@ class TypeEtablissementController extends Controller
     public function create()
     {
         return view('type_etablissements.form', [
-            'type_etablissement' => new TypeEtablissement()
+            'type_etablissement' => new TypeEtablissement,
         ]);
     }
 
@@ -38,6 +39,7 @@ class TypeEtablissementController extends Controller
         ]);
 
         TypeEtablissement::create($request->only('nom'));
+
         return redirect()->route('type-etablissements.index')->with('success', 'Type d\'établissement créé avec succès.');
     }
 
@@ -55,8 +57,9 @@ class TypeEtablissementController extends Controller
     public function edit(string $id)
     {
         $type_etablissement = TypeEtablissement::findOrFail($id);
+
         return view('type_etablissements.form', [
-            'type_etablissement' => $type_etablissement
+            'type_etablissement' => $type_etablissement,
         ]);
     }
 
@@ -67,10 +70,11 @@ class TypeEtablissementController extends Controller
     {
         $data = $request->validate([
             'nom' => 'required|string|max:255',
-            ]);
+        ]);
 
-            $type_etablissement = TypeEtablissement::findOrFail($id);
+        $type_etablissement = TypeEtablissement::findOrFail($id);
         $type_etablissement->update($request->only('nom'));
+
         return redirect()->route('type-etablissements.index')->with('success', 'Type d\'établissement mis à jour avec succès.');
 
     }
@@ -78,8 +82,5 @@ class TypeEtablissementController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
-    }
+    public function destroy(string $id) {}
 }
