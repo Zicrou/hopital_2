@@ -156,6 +156,64 @@ class ConsultationPreNataleController extends Controller
             'OBSERVATIONS' => ['required', 'date'],
         ], self::validationMessages(), self::validationAttributes());
 
+        $professionnels = [
+            'MEDECIN' => $data['MEDECIN'] ?? null,
+            'SAGE_FEMME' => $data['SAGE_FEMME'] ?? null,
+            'INFIRMIER' => $data['INFIRMIER'] ?? null,
+            'ASSISTANT_INFIRMIER' => $data['ASSISTANT_INFIRMIER'] ?? null,
+        ];
+        $nombreDeProfessionnels = count(array_filter(
+            $professionnels,
+            static fn (?string $professionnel): bool => filled($professionnel),
+        ));
+
+        if ($nombreDeProfessionnels !== 1) {
+            $message = $nombreDeProfessionnels === 0
+                ? 'Sélectionnez un professionnel pour cette consultation.'
+                : 'Sélectionnez un seul professionnel pour cette consultation.';
+
+            return back()->withErrors(['MEDECIN' => $message])->withInput();
+        }
+
+        $resultats = [
+            'PROPOSE' => $data['PROPOSE'] ?? null,
+            'ACCEPTE' => $data['ACCEPTE'] ?? null,
+            'REALISE' => $data['REALISE'] ?? null,
+            'RETIRE' => $data['RETIRE'] ?? null,
+        ];
+        $nombreDeResultats = count(array_filter(
+            $resultats,
+            static fn (?string $resultat): bool => filled($resultat),
+        ));
+
+        if ($nombreDeResultats === 0) {
+            $message = 'Sélectionnez un statut pour cette consultation.';
+
+            return back()->withErrors(['Dépistage' => $message])->withInput();
+        }
+
+        $periode_grossesse = [
+            'jusqu_a_3_mois' => $data['jusqu_a_3_mois'] ?? null,
+            'quatrieme_mois' => $data['quatrieme_mois'] ?? null,
+            'cinquieme_mois' => $data['cinquieme_mois'] ?? null,
+            'sixieme_mois' => $data['sixieme_mois'] ?? null,
+            'septieme_mois' => $data['septieme_mois'] ?? null,
+            'huitieme_mois' => $data['huitieme_mois'] ?? null,
+            'huitieme_mois_un_demi' => $data['huitieme_mois_un_demi'] ?? null,
+            'neuvieme_mois' => $data['neuvieme_mois'] ?? null,
+        ];
+        $nombreDeperiodes = count(array_filter(
+            $periode_grossesse,
+            static fn (?string $periode): bool => filled($periode),
+        ));
+
+        if ($nombreDeperiodes === 0) {
+            $message = 'Sélectionnez une période de grossesse pour cette consultation.';
+
+            return back()->withErrors(['PERIODE_GROSSESSE' => $message])->withInput();
+        }
+
+
     }
 
     public function show(string $id)

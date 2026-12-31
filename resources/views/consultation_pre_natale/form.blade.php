@@ -438,7 +438,7 @@
 
                 <!-- Qualification -->
                 <div class="border m-3 p-3">
-                    <h3 class="form-label text-center mb-3"><u>QUALIFICATION</u></h3>
+                    <h3 class="form-label text-center mb-3"><u>QUALIFICATION / PROFESIONNEL</u></h3>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
                             <label for="MEDECIN">MEDECIN</label>
