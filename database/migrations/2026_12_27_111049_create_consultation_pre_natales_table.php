@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('neuvieme_mois')->nullable();
             $table->string('poids');
             $table->string('taille');
-            $table->string('p_b');
+            $table->string('p_b')->nullable();
 
             $table->string('t_a');
             $table->string('muq');

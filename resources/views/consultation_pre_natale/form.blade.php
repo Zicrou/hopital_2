@@ -183,7 +183,7 @@
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            @include('shared.input', ['class' => 'col', 'label' => 'P B(mm)', 'name' => 'p_b', 'value' => $cpn->p_b, 'required' => true])
+                            @include('shared.input', ['class' => 'col', 'label' => 'P B(mm)', 'name' => 'p_b', 'value' => $cpn->p_b])
                         </div>
                         <div class="mb-3 col-6">
                             @include('shared.input', ['class' => 'col', 'label' => 'T A', 'name' => 't_a', 'value' => $cpn->t_a, 'required' => true])
@@ -232,13 +232,7 @@
                             @include('shared.input', ['class' => 'col', 'label' => 'RPR/TPHA', 'name' => 'RPR_TPHA', 'value' => $cpn->RPR_TPHA])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for="GS_RH">GS/RH</label>
-                            <select name="GS_RH" id="GS_RH" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $groupe)
-                                    <option class="" value="{{ $groupe }}" {{ $cpn->GS_RH == $groupe ? 'selected' : '' }}>{{ $groupe }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'GS/RH', 'name' => 'GS_RH', 'value' => $cpn->GS_RH])
                         </div>
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
@@ -269,56 +263,26 @@
                     <h3 class="form-label text-center mb-3"><u>TPI</u></h3>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for ="1">1</label>
-                            <input class="form-control @error('TPI_1') is-invalid @enderror" type="date" id="TPI_1" name="TPI_1"
-                                value="{{ old('TPI_1', isset($cpn) && $cpn->TPI_1 ? $cpn->TPI_1->format('d-m-Y') : '') }}" >
-                            @error('TPI_1')
-                                <div class="error">{{ $message }}</div>
-                            @enderror
+                            @include('shared.input', ['class' => 'col', 'label' => '1', 'name' => 'TPI_1', 'value' => $cpn->TPI_1])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for ="2">2</label>
-                            <input class="form-control @error('TPI_2') is-invalid @enderror" type="date" id="TPI_2" name="TPI_2"
-                                value="{{ old('TPI_2', isset($cpn) && $cpn->TPI_2 ? $cpn->TPI_2->format('d-m-Y') : '') }}" >
-                            @error('TPI_2')
-                                <div class="error">{{ $message }}</div>
-                            @enderror
-
+                            @include('shared.input', ['class' => 'col', 'label' => '2', 'name' => 'TPI_2', 'value' => $cpn->TPI_2])
                             {{-- @include('shared.input', ['class' => 'col', 'label' => '2', 'name' => 'TPI_2', 'value' => $cpn->TPI_2]) --}}
                         </div>
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for ="3">3</label>
-                            <input class="form-control @error('TPI_3') is-invalid @enderror" type="date" id="TPI_3" name="TPI_3"
-                                value="{{ old('TPI_3', isset($cpn) && $cpn->TPI_3 ? $cpn->TPI_3->format('d-m-Y') : '') }}"  >
-                            @error('TPI_3')
-                                <div class="error">{{ $message }}</div>
-                            @enderror
-                            {{-- @include('shared.input', ['class' => 'col', 'label' => '3', 'name' => 'TPI_3', 'value' => $cpn->TPI_3]) --}}
+                            @include('shared.input', ['class' => 'col', 'label' => '3', 'name' => 'TPI_3', 'value' => $cpn->TPI_3])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for ="TPI_4_et_plus">4 et +</label>
-                            <input class="form-control @error('TPI_4_et_plus') is-invalid @enderror" type="date" id="TPI_4_et_plus" name="TPI_4_et_plus"
-                                value="{{ old('TPI_4_et_plus', isset($cpn) && $cpn->TPI_4_et_plus ? $cpn->TPI_4_et_plus->format('d-m-Y') : '') }}"  >
-                            @error('TPI_4_et_plus')
-                                <div class="error">{{ $message }}</div>
-                            @enderror
+                            @include('shared.input', ['class' => 'col', 'label' => '4 et +', 'name' => 'TPI_4_et_plus', 'value' => $cpn->TPI_4_et_plus])
                         </div>
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for ="TPI_sous_TDO">Sous TDO</label>
-                            <input class="form-control @error('TPI_sous_TDO') is-invalid @enderror" type="date" id="TPI_sous_TDO" name="TPI_sous_TDO"
-                                value="{{ old('TPI_sous_TDO', isset($cpn) && $cpn->TPI_sous_TDO ? $cpn->TPI_sous_TDO->format('d-m-Y') : '') }}"  >
-                            @error('TPI_sous_TDO')
-                                <div class="error">{{ $message }}</div>
-                            @enderror
-                            {{-- @include('shared.input', ['class' => 'col', 'label' => 'Sous TDO', 'name' => 'TPI_sous_TDO', 'value' => $cpn->TPI_sous_TDO]) --}}
+                            @include('shared.input', ['class' => 'col', 'label' => 'Sous TDO', 'name' => 'TPI_sous_TDO', 'value' => $cpn->TPI_sous_TDO])
                         </div>
-
                     </div>
-
                 </div>
 
                 <!-- VAT -->
@@ -360,33 +324,15 @@
                     <h3 class="form-label text-center mb-3"><u>PRÉVENTION / TRAITEMENTS</u></h3>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                           <label for="Counseling_PFPP">Counseling PFPP</label>
-                            <select name="Counseling_PFPP" id="Counseling_PFPP" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->Counseling_PFPP == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'Counseling PFPP', 'name' => 'Counseling_PFPP', 'value' => $cpn->Counseling_PFPP])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for="Fer_Acide">Fer/Acide</label>
-                            <select name="Fer_Acide" id="Fer_Acide" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->Fer_Acide == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'Fer/Acide', 'name' => 'Fer_Acide', 'value' => $cpn->Fer_Acide])
                         </div>
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for="Milda">Milda</label>
-                            <select name="Milda" id="Milda" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->Milda == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'Milda', 'name' => 'Milda', 'value' => $cpn->Milda])
                         </div>
                     </div>
                 </div>
@@ -396,42 +342,18 @@
                     <h3 class="form-label text-center mb-3"><u>DÉPISTAGE eTME</u></h3>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for="PROPOSE">PROPOSÉ</label>
-                            <select name="PROPOSE" id="PROPOSE" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->PROPOSE == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'PROPOSÉ', 'name' => 'PROPOSE', 'value' => $cpn->PROPOSE])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for="ACCEPTE">ACCEPTÉ</label>
-                            <select name="ACCEPTE" id="ACCEPTE" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->ACCEPTE == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'ACCEPTÉ', 'name' => 'ACCEPTE', 'value' => $cpn->ACCEPTE])
                         </div>
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for="REALISE">REALISÉ</label>
-                            <select name="REALISE" id="REALISE" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->REALISE == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'REALISÉ', 'name' => 'REALISE', 'value' => $cpn->REALISE])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for="RETIRE">RETIRÉ</label>
-                            <select name="RETIRE" id="RETIRE" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->RETIRE == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'RETIRÉ', 'name' => 'RETIRE', 'value' => $cpn->RETIRE])
                         </div>
                     </div>
                 </div>
@@ -441,64 +363,42 @@
                     <h3 class="form-label text-center mb-3"><u>QUALIFICATION / PROFESIONNEL</u></h3>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for="MEDECIN">MEDECIN</label>
-                            <select name="MEDECIN" id="MEDECIN" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->MEDECIN == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'MEDECIN', 'name' => 'MEDECIN', 'value' => $cpn->MEDECIN])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for="SAGE_FEMME">SAGE-FEMME</label>
-                            <select name="SAGE_FEMME" id="SAGE_FEMME" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->SAGE_FEMME == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'SAGE-FEMME', 'name' => 'SAGE_FEMME', 'value' => $cpn->SAGE_FEMME])
                         </div>
                     </div>
                     <div class="row d-flex justify-content-center align-items-center">
                         <div class="mb-3 col-6">
-                            <label for="INFIRMIER">INFIRMIER</label>
-                            <select name="INFIRMIER" id="INFIRMIER" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->INFIRMIER == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'INFIRMIER', 'name' => 'INFIRMIER', 'value' => $cpn->INFIRMIER])
                         </div>
                         <div class="mb-3 col-6">
-                            <label for="ASSISTANT_INFIRMIER">ASSISTANT INFIRMIER</label>
-                            <select name="ASSISTANT_INFIRMIER" id="ASSISTANT_INFIRMIER" class="form-select rang-select">
-                                <option class="" value="">Sélectionner une réponse</option>
-                                @foreach(['oui', 'non'] as $data)
-                                    <option class="" value="{{ $data }}" {{ $cpn->ASSISTANT_INFIRMIER == $data ? 'selected' : '' }}>{{ $data }}</option>
-                                @endforeach
-                            </select>
+                            @include('shared.input', ['class' => 'col', 'label' => 'ASSISTANT_INFIRMIER', 'name' => 'ASSISTANT_INFIRMIER', 'value' => $cpn->ASSISTANT_INFIRMIER])
                         </div>
                     </div>
+
                 </div>
 
                 <!-- OBSERVATIONS -->
                 <div class="border m-3 p-3">
                     <h3 class="form-label text-center mb-3"><u>OBSERVATIONS</u></h3>
                     <div class="row d-flex justify-content-center align-items-center">
-                        <div class="mb-3 col-6">
-                            <label for="OBSERVATIONS">OBSERVATIONS</label>
-
+                        <div class="mb-3">
+                            <label for="OBSERVATIONS" class="form-label">Observations (Date)</label>
                             <input
-                                class="form-control @error('OBSERVATIONS') is-invalid @enderror"
-                                type="date"
+                                type="text"
                                 id="OBSERVATIONS"
                                 name="OBSERVATIONS"
-                                value="{{ old('OBSERVATIONS', isset($cpn) && $cpn->OBSERVATIONS ? $cpn->OBSERVATIONS->format('Y-m-d') : '') }}" required>
-
+                                class="form-control datepicker @error('OBSERVATIONS') is-invalid @enderror"
+                                placeholder="jj-mm-aaaa"
+                                value="{{ old('OBSERVATIONS', isset($cpn) && $cpn->OBSERVATIONS ? \Carbon\Carbon::parse($cpn->OBSERVATIONS)->format('Y-m-d') : '') }}"
+                                required>
                             @error('OBSERVATIONS')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+
 
                     </div>
 

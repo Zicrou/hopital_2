@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Concerns\HasUuid;
 class ConsultationPreNatale extends Model
 {
+    use HasUuid;
     protected $table = 'consultation_pre_natales';
 
     protected $fillable = [
@@ -66,4 +67,12 @@ class ConsultationPreNatale extends Model
         'ASSISTANT_INFIRMIER',
         'OBSERVATIONS',
     ];
+
+    protected function casts(): array
+{
+    return [
+        'OBSERVATIONS' => 'date',
+    ];
+}
+
 }

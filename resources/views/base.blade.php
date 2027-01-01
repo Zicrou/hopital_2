@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#13343a">
     <title>@yield('title', 'Hôpital') — Hôpital</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
 </head>
 <body>
     <div class="shell">

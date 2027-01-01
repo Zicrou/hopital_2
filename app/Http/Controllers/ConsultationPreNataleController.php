@@ -80,8 +80,8 @@ class ConsultationPreNataleController extends Controller
         //     'observations'        => 'Observations',
 
         // ];
-
-        return view('consultation_pre_natale.index');
+        $cpns = ConsultationPreNatale::all();
+        return view('consultation_pre_natale.index', compact('cpns'));
     }
 
     public function create()
@@ -105,54 +105,54 @@ class ConsultationPreNataleController extends Controller
             'gestite' => ['required', 'string', 'max:100'],
             'parite' => ['required', 'string', 'max:100'],
             'rang' => ['required', 'string', 'in:1,2,3,4,5,6,7,8'],
-            'jusqu_a_3_mois' => ['nullable', 'string', 'max:10'],
-            'quatrieme_mois' => ['nullable', 'string', 'max:10'],
-            'cinquieme_mois' => ['nullable', 'string', 'max:10'],
-            'sixieme_mois' => ['nullable', 'string', 'max:10'],
-            'septime_mois' => ['nullable', 'string', 'max:10'],
-            'huitieme_mois' => ['nullable', 'string', 'max:10'],
-            'huitieme_mois_un_demi' => ['nullable', 'string', 'max:10'],
-            'neuvieme_mois' => ['nullable', 'string', 'max:10'],
-            'poids' => ['required', 'string', 'max:10'],
-            'taille' => ['required', 'string', 'max:10'],
-            'p_b' => ['required', 'string', 'max:10'],
-            't_a' => ['required', 'string', 'max:10'],
+            'jusqu_a_3_mois' => ['nullable', 'string', 'max:100'],
+            'quatrieme_mois' => ['nullable', 'string', 'max:100'],
+            'cinquieme_mois' => ['nullable', 'string', 'max:100'],
+            'sixieme_mois' => ['nullable', 'string', 'max:100'],
+            'septime_mois' => ['nullable', 'string', 'max:100'],
+            'huitieme_mois' => ['nullable', 'string', 'max:100'],
+            'huitieme_mois_un_demi' => ['nullable', 'string', 'max:100'],
+            'neuvieme_mois' => ['nullable', 'string', 'max:100'],
+            'poids' => ['required', 'string', 'max:100'],
+            'taille' => ['required', 'string', 'max:100'],
+            'p_b' => ['nullable', 'string', 'max:100'],
+            't_a' => ['required', 'string', 'max:100'],
             'muq' => ['required', 'string', 'max:100'],
-            'examens_des_seins' => ['required', 'string', 'max:10'],
-            'oedemes' => ['required', 'string', 'max:10'],
-            'h_u' => ['required', 'string', 'max:10'],
-            'b_d_c_f' => ['required', 'string', 'max:10'],
+            'examens_des_seins' => ['required', 'string', 'max:100'],
+            'oedemes' => ['required', 'string', 'max:100'],
+            'h_u' => ['required', 'string', 'max:100'],
+            'b_d_c_f' => ['required', 'string', 'max:100'],
             'm_g_f' => ['required', 'string', 'max:100'],
-            'IVA_IVL' => ['nullable', 'string', 'max:10'],
-            'RPR_TPHA' => ['nullable', 'string', 'max:10'],
-            'GS_RH' => ['nullable', 'string', 'max:10'],
-            'TE' => ['nullable', 'string', 'max:10'],
-            'TxHemoglobine' => ['nullable', 'string', 'max:10'],
-            'ALB_Suc' => ['nullable', 'string', 'max:10'],
-            'Glycemie' => ['nullable', 'string', 'max:10'],
-            'Hep_b' => ['nullable', 'string', 'max:10'],
-            'TPI_1' => ['nullable', 'date'],
-            'TPI_2' => ['nullable', 'date'],
-            'TPI_3' => ['nullable', 'date'],
-            'TPI_4_et_plus' => ['nullable', 'string', 'max:15'],
-            'TPI_sous_TDO' => ['nullable', 'string', 'max:15'],
-            'VAT_date' => ['nullable', 'string', 'max:10'],
-            'VAT_rang' => ['nullable', 'string', 'max:10'],
-            'AM' => ['nullable', 'string', 'max:10'],
-            'MSP' => ['nullable', 'string', 'max:10'],
-            'AME' => ['nullable', 'string', 'max:10'],
-            'ACA' => ['nullable', 'string', 'max:10'],
-            'Counseling_PFPP' => ['nullable', 'string', 'max:10'],
-            'Fer_Acide' => ['nullable', 'string', 'max:10'],
-            'Milda' => ['nullable', 'string', 'max:10'],
-            'PROPOSE' => ['nullable', 'string', 'max:10'],
-            'ACCEPTE' => ['nullable', 'string', 'max:10'],
-            'REALISE' => ['nullable', 'string', 'max:10'],
-            'RETIRE' => ['nullable', 'string', 'max:10'],
-            'MEDECIN' => ['nullable', 'string', 'max:10'],
-            'SAGE_FEMME' => ['nullable', 'string', 'max:10'],
-            'INFIRMIER' => ['nullable', 'string', 'max:10'],
-            'ASSISTANT_INFIRMIER' => ['nullable', 'string', 'max:10'],
+            'IVA_IVL' => ['nullable', 'string', 'max:100'],
+            'RPR_TPHA' => ['nullable', 'string', 'max:100'],
+            'GS_RH' => ['nullable', 'string', 'max:100'],
+            'TE' => ['nullable', 'string', 'max:100'],
+            'TxHemoglobine' => ['nullable', 'string', 'max:100'],
+            'ALB_Suc' => ['nullable', 'string', 'max:100'],
+            'Glycemie' => ['nullable', 'string', 'max:100'],
+            'Hep_b' => ['nullable', 'string', 'max:100'],
+            'TPI_1' => ['nullable', 'string'],
+            'TPI_2' => ['nullable', 'string'],
+            'TPI_3' => ['nullable', 'string'],
+            'TPI_4_et_plus' => ['nullable', 'string', 'max:100'],
+            'TPI_sous_TDO' => ['nullable', 'string', 'max:100'],
+            'VAT_date' => ['nullable', 'string', 'max:100'],
+            'VAT_rang' => ['nullable', 'string', 'max:100'],
+            'AM' => ['nullable', 'string', 'max:100'],
+            'MSP' => ['nullable', 'string', 'max:100'],
+            'AME' => ['nullable', 'string', 'max:100'],
+            'ACA' => ['nullable', 'string', 'max:100'],
+            'Counseling_PFPP' => ['nullable', 'string', 'max:100'],
+            'Fer_Acide' => ['nullable', 'string', 'max:100'],
+            'Milda' => ['nullable', 'string', 'max:100'],
+            'PROPOSE' => ['nullable', 'string', 'max:100'],
+            'ACCEPTE' => ['nullable', 'string', 'max:100'],
+            'REALISE' => ['nullable', 'string', 'max:100'],
+            'RETIRE' => ['nullable', 'string', 'max:100'],
+            'MEDECIN' => ['nullable', 'string', 'max:100'],
+            'SAGE_FEMME' => ['nullable', 'string', 'max:100'],
+            'INFIRMIER' => ['nullable', 'string', 'max:100'],
+            'ASSISTANT_INFIRMIER' => ['nullable', 'string', 'max:100'],
             'OBSERVATIONS' => ['required', 'date'],
         ], self::validationMessages(), self::validationAttributes());
 
@@ -175,22 +175,22 @@ class ConsultationPreNataleController extends Controller
             return back()->withErrors(['MEDECIN' => $message])->withInput();
         }
 
-        $resultats = [
-            'PROPOSE' => $data['PROPOSE'] ?? null,
-            'ACCEPTE' => $data['ACCEPTE'] ?? null,
-            'REALISE' => $data['REALISE'] ?? null,
-            'RETIRE' => $data['RETIRE'] ?? null,
-        ];
-        $nombreDeResultats = count(array_filter(
-            $resultats,
-            static fn (?string $resultat): bool => filled($resultat),
-        ));
+        // $resultats = [
+        //     'PROPOSE' => $data['PROPOSE'] ?? null,
+        //     'ACCEPTE' => $data['ACCEPTE'] ?? null,
+        //     'REALISE' => $data['REALISE'] ?? null,
+        //     'RETIRE' => $data['RETIRE'] ?? null,
+        // ];
+        // $nombreDeResultats = count(array_filter(
+        //     $resultats,
+        //     static fn (?string $resultat): bool => filled($resultat),
+        // ));
 
-        if ($nombreDeResultats === 0) {
-            $message = 'Sélectionnez un statut pour cette consultation.';
+        // if ($nombreDeResultats === 0) {
+        //     $message = 'Sélectionnez un statut pour cette consultation.';
 
-            return back()->withErrors(['Dépistage' => $message])->withInput();
-        }
+        //     return back()->withErrors(['Dépistage' => $message])->withInput();
+        // }
 
         $periode_grossesse = [
             'jusqu_a_3_mois' => $data['jusqu_a_3_mois'] ?? null,
@@ -213,6 +213,8 @@ class ConsultationPreNataleController extends Controller
             return back()->withErrors(['PERIODE_GROSSESSE' => $message])->withInput();
         }
 
+        ConsultationPreNatale::create($data);
+        return redirect()->route('cpn.index')->with('success', 'Consultation prénatale créée avec succès.');
 
     }
 
@@ -233,9 +235,104 @@ class ConsultationPreNataleController extends Controller
     public function update(Request $request, string $id)
     {
         $data = $request->validate([
-            'paf' => 'required|string|max:255',
+            'paf' => ['nullable', 'string', 'max:100'],
+            'facture_a_terme' => ['nullable', 'string', 'max:50'],
+            'pec_cas_sociaux' => ['nullable', 'string', 'max:50'],
+            'pec_personnel' => ['nullable', 'string', 'max:50'],
+            'gestite' => ['required', 'string', 'max:100'],
+            'parite' => ['required', 'string', 'max:100'],
+            'rang' => ['required', 'string', 'in:1,2,3,4,5,6,7,8'],
+            'jusqu_a_3_mois' => ['nullable', 'string', 'max:100'],
+            'quatrieme_mois' => ['nullable', 'string', 'max:100'],
+            'cinquieme_mois' => ['nullable', 'string', 'max:100'],
+            'sixieme_mois' => ['nullable', 'string', 'max:100'],
+            'septime_mois' => ['nullable', 'string', 'max:100'],
+            'huitieme_mois' => ['nullable', 'string', 'max:100'],
+            'huitieme_mois_un_demi' => ['nullable', 'string', 'max:100'],
+            'neuvieme_mois' => ['nullable', 'string', 'max:100'],
+            'poids' => ['required', 'string', 'max:100'],
+            'taille' => ['required', 'string', 'max:100'],
+            'p_b' => ['nullable', 'string', 'max:100'],
+            't_a' => ['required', 'string', 'max:100'],
+            'muq' => ['required', 'string', 'max:100'],
+            'examens_des_seins' => ['required', 'string', 'max:100'],
+            'oedemes' => ['required', 'string', 'max:100'],
+            'h_u' => ['required', 'string', 'max:100'],
+            'b_d_c_f' => ['required', 'string', 'max:100'],
+            'm_g_f' => ['required', 'string', 'max:100'],
+            'IVA_IVL' => ['nullable', 'string', 'max:100'],
+            'RPR_TPHA' => ['nullable', 'string', 'max:100'],
+            'GS_RH' => ['nullable', 'string', 'max:100'],
+            'TE' => ['nullable', 'string', 'max:100'],
+            'TxHemoglobine' => ['nullable', 'string', 'max:100'],
+            'ALB_Suc' => ['nullable', 'string', 'max:100'],
+            'Glycemie' => ['nullable', 'string', 'max:100'],
+            'Hep_b' => ['nullable', 'string', 'max:100'],
+            'TPI_1' => ['nullable', 'string'],
+            'TPI_2' => ['nullable', 'string'],
+            'TPI_3' => ['nullable', 'string'],
+            'TPI_4_et_plus' => ['nullable', 'string', 'max:100'],
+            'TPI_sous_TDO' => ['nullable', 'string', 'max:100'],
+            'VAT_date' => ['nullable', 'string', 'max:100'],
+            'VAT_rang' => ['nullable', 'string', 'max:100'],
+            'AM' => ['nullable', 'string', 'max:100'],
+            'MSP' => ['nullable', 'string', 'max:100'],
+            'AME' => ['nullable', 'string', 'max:100'],
+            'ACA' => ['nullable', 'string', 'max:100'],
+            'Counseling_PFPP' => ['nullable', 'string', 'max:100'],
+            'Fer_Acide' => ['nullable', 'string', 'max:100'],
+            'Milda' => ['nullable', 'string', 'max:100'],
+            'PROPOSE' => ['nullable', 'string', 'max:100'],
+            'ACCEPTE' => ['nullable', 'string', 'max:100'],
+            'REALISE' => ['nullable', 'string', 'max:100'],
+            'RETIRE' => ['string', 'max:100'],
+            'MEDECIN' => ['nullable', 'string', 'max:100'],
+            'SAGE_FEMME' => ['nullable', 'string', 'max:100'],
+            'INFIRMIER' => ['nullable', 'string', 'max:100'],
+            'ASSISTANT_INFIRMIER' => ['nullable', 'string', 'max:100'],
+            'OBSERVATIONS' => ['required', 'date'],
         ], self::validationMessages(), self::validationAttributes());
 
+        $professionnels = [
+            'MEDECIN' => $data['MEDECIN'] ?? null,
+            'SAGE_FEMME' => $data['SAGE_FEMME'] ?? null,
+            'INFIRMIER' => $data['INFIRMIER'] ?? null,
+            'ASSISTANT_INFIRMIER' => $data['ASSISTANT_INFIRMIER'] ?? null,
+        ];
+        $nombreDeProfessionnels = count(array_filter(
+            $professionnels,
+            static fn (?string $professionnel): bool => filled($professionnel),
+        ));
+
+        if ($nombreDeProfessionnels !== 1) {
+            $message = $nombreDeProfessionnels === 0
+                ? 'Sélectionnez un professionnel pour cette consultation.'
+                : 'Sélectionnez un seul professionnel pour cette consultation.';
+
+            return back()->withErrors(['MEDECIN' => $message])->withInput();
+        }
+
+
+        $periode_grossesse = [
+            'jusqu_a_3_mois' => $data['jusqu_a_3_mois'] ?? null,
+            'quatrieme_mois' => $data['quatrieme_mois'] ?? null,
+            'cinquieme_mois' => $data['cinquieme_mois'] ?? null,
+            'sixieme_mois' => $data['sixieme_mois'] ?? null,
+            'septieme_mois' => $data['septieme_mois'] ?? null,
+            'huitieme_mois' => $data['huitieme_mois'] ?? null,
+            'huitieme_mois_un_demi' => $data['huitieme_mois_un_demi'] ?? null,
+            'neuvieme_mois' => $data['neuvieme_mois'] ?? null,
+        ];
+        $nombreDeperiodes = count(array_filter(
+            $periode_grossesse,
+            static fn (?string $periode): bool => filled($periode),
+        ));
+
+        if ($nombreDeperiodes === 0) {
+            $message = 'Sélectionnez une période de grossesse pour cette consultation.';
+
+            return back()->withErrors(['PERIODE_GROSSESSE' => $message])->withInput();
+        }
         $cpn = ConsultationPreNatale::findOrFail($id);
         $cpn->update($data);
 
